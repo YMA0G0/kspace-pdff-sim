@@ -1,0 +1,167 @@
+[
+  {
+    "best_img_baseline": "img_brodsky",
+    "methods": {
+      "img_naive": {
+        "pdff_rmse_mean": 0.0051511155380461185,
+        "pdff_rmse_std": 0.001524178664619338,
+        "r2s_rmse_mean": 2.4336701239831275
+      },
+      "img_corr": {
+        "pdff_rmse_mean": 0.0052637952988270455,
+        "pdff_rmse_std": 0.0015232424663199412,
+        "r2s_rmse_mean": 2.3199512303686545
+      },
+      "img_brodsky": {
+        "pdff_rmse_mean": 0.0029862821320940734,
+        "pdff_rmse_std": 0.0011757009668591817,
+        "r2s_rmse_mean": 2.430065134195417
+      },
+      "kspace_direct": {
+        "pdff_rmse_mean": 0.003030785683808591,
+        "pdff_rmse_std": 0.0010688596510460184,
+        "r2s_rmse_mean": 2.4759406219715903
+      }
+    },
+    "paired_diff_pp": {
+      "mean_pp": 0.0044503551714517395,
+      "ci95_pp": [
+        -0.008646152224574792,
+        0.017546862567478273
+      ],
+      "relative_reduction_pct": -1.4902661485406983
+    },
+    "matrix": [
+      24,
+      24
+    ],
+    "erode_px": 0,
+    "n_fg_voxels": 348,
+    "n_seeds": 50
+  },
+  {
+    "best_img_baseline": "img_brodsky",
+    "methods": {
+      "img_naive": {
+        "pdff_rmse_mean": 0.0051511155380461185,
+        "pdff_rmse_std": 0.0015241786646193385,
+        "r2s_rmse_mean": 2.4336701239831275
+      },
+      "img_corr": {
+        "pdff_rmse_mean": 0.0052637952988270455,
+        "pdff_rmse_std": 0.0015232424663199412,
+        "r2s_rmse_mean": 2.3199512303686545
+      },
+      "img_brodsky": {
+        "pdff_rmse_mean": 0.0029862821320940734,
+        "pdff_rmse_std": 0.0011757009668591817,
+        "r2s_rmse_mean": 2.430065134195417
+      },
+      "kspace_direct": {
+        "pdff_rmse_mean": 0.003030785683808591,
+        "pdff_rmse_std": 0.0010688596510460184,
+        "r2s_rmse_mean": 2.4759406219715903
+      },
+      "img_naive_fit_erode1": {
+        "pdff_rmse_mean": 0.004035177252944873,
+        "pdff_rmse_std": 0.0011268269268572078,
+        "r2s_rmse_mean": 2.5483591537760297
+      }
+    },
+    "paired_diff_pp": {
+      "mean_pp": 0.004450355171451736,
+      "ci95_pp": [
+        -0.008646152224574797,
+        0.01754686256747827
+      ],
+      "relative_reduction_pct": -1.4902661485406972
+    },
+    "matrix": [
+      24,
+      24
+    ],
+    "erode_px": 1,
+    "n_fg_voxels": 216,
+    "n_seeds": 50
+  },
+  {
+    "best_img_baseline": "img_brodsky",
+    "methods": {
+      "img_naive": {
+        "pdff_rmse_mean": 0.0051511155380461185,
+        "pdff_rmse_std": 0.001524178664619338,
+        "r2s_rmse_mean": 2.4336701239831275
+      },
+      "img_corr": {
+        "pdff_rmse_mean": 0.0052637952988270455,
+        "pdff_rmse_std": 0.001523242466319941,
+        "r2s_rmse_mean": 2.3199512303686545
+      },
+      "img_brodsky": {
+        "pdff_rmse_mean": 0.0029862821320940734,
+        "pdff_rmse_std": 0.0011757009668591817,
+        "r2s_rmse_mean": 2.430065134195417
+      },
+      "kspace_direct": {
+        "pdff_rmse_mean": 0.003030785683808591,
+        "pdff_rmse_std": 0.0010688596510460187,
+        "r2s_rmse_mean": 2.4759406219715903
+      },
+      "img_naive_fit_erode2": {
+        "pdff_rmse_mean": 0.00511203563281192,
+        "pdff_rmse_std": 0.0021493336722126803,
+        "r2s_rmse_mean": 3.07818404042506
+      }
+    },
+    "paired_diff_pp": {
+      "mean_pp": 0.004450355171451743,
+      "ci95_pp": [
+        -0.00864615222457479,
+        0.017546862567478276
+      ],
+      "relative_reduction_pct": -1.4902661485406994
+    },
+    "matrix": [
+      24,
+      24
+    ],
+    "erode_px": 2,
+    "n_fg_voxels": 120,
+    "n_seeds": 50
+  },
+  {
+    "best_img_baseline": "img_brodsky",
+    "methods": {
+      "img_naive": {
+        "pdff_rmse_mean": 0.0016240821751532103,
+        "pdff_rmse_std": 0.0004014441337372323,
+        "r2s_rmse_mean": 1.759853527311369
+      },
+      "img_brodsky": {
+        "pdff_rmse_mean": 0.0012496788446439474,
+        "pdff_rmse_std": 0.00035062831888740874,
+        "r2s_rmse_mean": 1.7551900383049663
+      },
+      "kspace_direct": {
+        "pdff_rmse_mean": 0.001332461007149839,
+        "pdff_rmse_std": 0.0003634537997192447,
+        "r2s_rmse_mean": 1.8029518848254356
+      }
+    },
+    "paired_diff_pp": {
+      "mean_pp": 0.008278216250589153,
+      "ci95_pp": [
+        0.005287182399182987,
+        0.011269250101995322
+      ],
+      "relative_reduction_pct": -6.624274937572256
+    },
+    "matrix": [
+      96,
+      96
+    ],
+    "erode_px": 0,
+    "n_fg_voxels": 5592,
+    "n_seeds": 50
+  }
+]
