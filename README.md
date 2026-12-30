@@ -21,6 +21,21 @@ Multi-coil PDFF estimation faces a fundamental trade-off between voxelwise noise
   4. `step4_rss_denoise`: Step 3 followed by foreground-normalized 2D Gaussian smoothing ($\sigma = 0.8\text{ px}$).
   5. `kspace_direct` vs `img_naive` vs `img_brodsky`: Direct k-space vs image-domain ROI-basis fitting (`stage4_factor1_readout.py`).
 
+## Parameter, Unit, and Assumption Tables
+
+| Symbol | Meaning | Units / Convention |
+|---|---|---|
+| $\mathrm{TE}$ | Echo time | seconds (`s`) |
+| $\Delta f_p$ | Fat peak frequency offset vs. water ($4.70\text{ ppm}$) | $\text{Hz}$ ($\delta_{\text{ppm}} \cdot \bar{\gamma} B_0$, $\bar{\gamma} = 42.577478518\text{ MHz/T}$) |
+| $\psi$ | $B_0$ off-resonance field map | $\text{Hz}$ (positive $\psi$ = higher Larmor frequency, matching $\Delta f_p$) |
+| $R_2^*$ | Effective transverse relaxation rate | $\text{s}^{-1}$ |
+| $\mathrm{PDFF}$ | $\rho_f / (\rho_w + \rho_f)$ | Fraction in $[0, 1]$ internally; RMSE reported in percentage points (`pp`) |
+
+**Model Assumptions:**
+- Single shared $R_2^*$ for water and fat; known 6-peak liver fat spectrum (Hamilton et al., 2011) at $B_0 = 3.0\text{ T}$.
+- Known coil sensitivities $S_c(y, x)$ ($\sum_c |S_c|^2 = 1$) for `step2_opt_comb`; i.i.d. $\mathcal{CN}(0, \sigma^2)$ noise per coil.
+- Unitary 2D orthogonal FFT (`fft2_ortho` / `ifft2_ortho`, preserving Parseval's identity).
+
 ## Synthetic Data Generation & Example Results
 
 - **Phantom (`stage4_coil_pipeline.py`):** Synthetic $24\times 24$ circular foreground (`348` foreground voxels) containing 4 ROIs at `4%`, `6%`, `8%`, and `15%` PDFF, evaluated over `50` Monte Carlo seeds.
@@ -28,6 +43,9 @@ Multi-coil PDFF estimation faces a fundamental trade-off between voxelwise noise
   - Voxelwise PDFF RMSE drops from `26.49 pp` (`step3_rss_mag`) to `4.77 pp` (`step4_rss_denoise`).
   - However, ROI-wise PDFF RMSE and `5%`-threshold misclassification **worsen** under `step4_rss_denoise` due to cross-ROI fat bleeding (`15%` fat leaking into `4%/6%` ROIs), where the unsmoothed CRB no longer applies.
   - `kspace_direct` (`0.00303`) outperforms `img_naive` (`0.00515`) and ties `img_brodsky` (`0.00299`).
+- **Convergence Failures (`results/stage4_coil_pipeline.json`, `50` seeds × `348` fg voxels = `17,400` voxel fits per SNR):**
+  - Voxelwise `nonconv_count`: `SNR=10` (`step1: 1751`, `step2: 8120`, `step3: 3710`, `step4: 3314`); `SNR=15` (`2091 / 8883 / 4593 / 3576`); `SNR=30` (`3536 / 9428 / 5280 / 3298`).
+  - ROI-wise `nonconv_count` (`200` ROI fits per SNR): `SNR=10` (`19 / 19 / 1 / 1`); `SNR=15` (`25 / 25 / 6 / 2`); `SNR=30` (`23 / 23 / 1 / 2`).
 
 ## Installation
 
